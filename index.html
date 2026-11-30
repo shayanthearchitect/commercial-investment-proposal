@@ -4,17 +4,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>پیشنهاد ارزش‌افزایی ملک و احداث فضای تجاری</title>
-
+<title>پیشنهاد سرمایه‌گذاری و احداث فضای تجاری</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --navy: #1d3043;
-  --gold: #b89a65;
-  --gray: #65717c;
-  --light: #f3f5f6;
-  --line: #e2e6e9;
+  --navy: #172d40;
+  --gold: #b58b51;
+  --cream: #f7f5f0;
+  --text: #293744;
+  --muted: #71808c;
+  --line: #e6e1d8;
 }
 
 * { box-sizing: border-box; }
@@ -22,8 +22,8 @@
 body {
   margin: 0;
   background: #e9edf0;
-  color: #29343d;
-  font-family: 'Vazirmatn', sans-serif;
+  color: var(--text);
+  font-family: 'Vazirmatn', Tahoma, sans-serif;
   line-height: 2;
 }
 
@@ -31,213 +31,306 @@ body {
   position: sticky;
   top: 0;
   z-index: 10;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
   padding: 14px;
   background: var(--navy);
-  text-align: center;
 }
 
 .toolbar button {
-  background: var(--gold);
   border: 0;
-  border-radius: 7px;
-  padding: 10px 24px;
+  border-radius: 8px;
+  padding: 10px 20px;
   font-family: inherit;
-  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
+}
+
+.print-btn {
+  background: var(--gold);
+  color: white;
 }
 
 .page {
   width: 210mm;
   min-height: 297mm;
-  padding: 18mm 19mm;
-  margin: 20px auto;
+  margin: 25px auto;
+  padding: 22mm 21mm;
   background: white;
-  position: relative;
   box-shadow: 0 5px 25px #00000012;
+  position: relative;
+  page-break-after: always;
   overflow: hidden;
 }
 
-h1,h2,h3,p { margin-top: 0; }
-
-h1 {
-  font-size: 27px;
-  line-height: 1.8;
+.cover {
+  background: var(--navy);
   color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
-h2 {
-  font-size: 19px;
-  color: var(--navy);
-  margin-bottom: 12px;
+.cover::before {
+  content: "";
+  position: absolute;
+  width: 330px;
+  height: 330px;
+  border: 1px solid #ffffff25;
+  border-radius: 50%;
+  left: -100px;
+  top: 90px;
 }
 
-h3 {
-  font-size: 14px;
-  color: var(--navy);
-  margin-bottom: 5px;
+.cover::after {
+  content: "";
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border: 1px solid #ffffff25;
+  border-radius: 50%;
+  left: -55px;
+  top: 135px;
 }
 
-p {
-  font-size: 12px;
-  text-align: justify;
-  margin-bottom: 12px;
-}
-
-.eyebrow {
-  color: var(--gold);
-  font-size: 11px;
+.brand {
+  color: #d7b47e;
+  font-size: 13px;
+  letter-spacing: 2px;
   font-weight: 700;
-  letter-spacing: 1px;
 }
 
-.hero {
-  background: var(--navy);
-  color: white;
-  padding: 30px;
-  border-radius: 4px;
-  margin-bottom: 25px;
+.cover-main {
+  position: relative;
+  z-index: 1;
+  margin-top: 40px;
 }
 
-.hero p {
-  color: #e2e8ed;
-  margin-bottom: 0;
-}
-
-.rule {
-  height: 2px;
-  width: 55px;
-  background: var(--gold);
-  margin: 12px 0 20px;
-}
-
-.section { margin-bottom: 23px; }
-
-.note {
-  background: var(--light);
-  padding: 14px 17px;
-  border-right: 3px solid var(--gold);
-  border-radius: 3px;
-  margin: 15px 0;
-}
-
-.note p { margin: 0; }
-
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.card {
-  border: 1px solid var(--line);
-  padding: 13px;
-  border-radius: 5px;
-}
-
-.card p {
-  color: var(--gray);
-  font-size: 11px;
-  margin-bottom: 0;
-}
-
-.price {
-  background: var(--navy);
-  color: white;
-  padding: 22px;
-  border-radius: 5px;
-  margin: 15px 0;
-}
-
-.price .big {
-  color: #e1c38f;
-  font-size: 29px;
+.cover h1 {
+  font-size: 35px;
+  line-height: 1.8;
+  margin: 20px 0;
   font-weight: 800;
 }
 
-.price p { color: #e4e9ed; }
-
-.muted { color: var(--gray); }
-
-.small { font-size: 10px; }
-
-.material {
-  display: grid;
-  grid-template-columns: 115px 1fr;
-  gap: 13px;
-  border-bottom: 1px solid var(--line);
-  padding: 12px 0;
-  align-items: center;
+.cover h2 {
+  color: #e1c18e;
+  font-size: 19px;
+  font-weight: 500;
 }
 
-.material img {
-  width: 115px;
-  height: 85px;
-  object-fit: cover;
-  border-radius: 4px;
+.cover p {
+  color: #d5dfe6;
+  max-width: 470px;
 }
 
-.material p { margin: 0; }
-
-.steps {
-  border-right: 2px solid var(--gold);
-  padding-right: 17px;
-}
-
-.step {
-  position: relative;
-  padding: 0 0 12px;
-}
-
-.step:before {
-  content: "";
-  position: absolute;
-  right: -23px;
-  top: 9px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
+.gold-line {
+  width: 75px;
+  height: 4px;
   background: var(--gold);
+  margin: 25px 0;
 }
 
-.step p { margin: 0; }
+.cover-bottom {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid #ffffff35;
+  padding-top: 20px;
+  color: #d5dfe6;
+  font-size: 13px;
+}
+
+h2.section-title {
+  color: var(--navy);
+  font-size: 23px;
+  margin: 0 0 20px;
+  border-right: 4px solid var(--gold);
+  padding-right: 14px;
+}
+
+h3 {
+  color: var(--navy);
+  font-size: 17px;
+}
+
+p {
+  text-align: justify;
+}
+
+.lead {
+  font-size: 16px;
+  color: #445563;
+}
+
+.highlight {
+  background: var(--cream);
+  border-right: 4px solid var(--gold);
+  padding: 18px 22px;
+  border-radius: 8px;
+  margin: 22px 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.card {
+  background: #faf9f6;
+  border: 1px solid var(--line);
+  padding: 16px;
+  border-radius: 10px;
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.card p {
+  margin-bottom: 0;
+  font-size: 13px;
+}
+
+.price {
+  color: var(--navy);
+  font-weight: 800;
+  font-size: 20px;
+  direction: rtl;
+}
+
+.standard {
+  border: 2px solid var(--gold);
+  background: #fbf7ef;
+}
+
+.total-box {
+  background: var(--navy);
+  color: white;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  margin: 25px 0;
+}
+
+.total-box h3 {
+  color: #e3c18d;
+  margin-top: 0;
+}
+
+.total-box strong {
+  display: block;
+  font-size: 34px;
+  color: white;
+  line-height: 1.8;
+}
+
+.total-box p {
+  text-align: center;
+  color: #dce4e9;
+  font-size: 13px;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 12px;
+  background: #f6f7f8;
+  padding: 13px;
+  border-radius: 8px;
+}
+
+ul {
+  padding-right: 22px;
+}
+
+li {
+  margin-bottom: 8px;
+}
 
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 11px;
-}
-
-td, th {
-  border: 1px solid var(--line);
-  padding: 8px;
-  text-align: right;
+  margin: 20px 0;
+  font-size: 13px;
 }
 
 th {
   background: var(--navy);
   color: white;
+  padding: 12px;
 }
 
-.footer {
-  position: absolute;
-  bottom: 12mm;
-  right: 19mm;
-  left: 19mm;
-  border-top: 1px solid var(--line);
-  padding-top: 7px;
+td {
+  border: 1px solid var(--line);
+  padding: 11px;
+  text-align: center;
+}
+
+tr:nth-child(even) {
+  background: #faf9f6;
+}
+
+.step {
   display: flex;
-  justify-content: space-between;
-  color: var(--gray);
-  font-size: 9px;
+  gap: 14px;
+  margin: 18px 0;
+  align-items: flex-start;
 }
 
-.cover-image {
-  width: 100%;
-  height: 230px;
-  object-fit: cover;
-  margin-top: 18px;
-  border-radius: 4px;
+.step-number {
+  min-width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  line-height: 34px;
+  font-weight: 700;
+}
+
+.step h3 {
+  margin: 0;
+}
+
+.step p {
+  margin: 4px 0;
+  font-size: 13px;
+}
+
+.footer-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.signature {
+  margin-top: 55px;
+  border-top: 2px solid var(--gold);
+  padding-top: 25px;
+  text-align: center;
+}
+
+.signature h2 {
+  color: var(--navy);
+  font-size: 25px;
+  margin: 5px;
+}
+
+.signature h3 {
+  font-size: 20px;
+  margin: 5px;
+}
+
+.signature p {
+  text-align: center;
+  color: var(--muted);
+}
+
+.small {
+  font-size: 12px;
+  color: var(--muted);
 }
 
 @page {
@@ -246,35 +339,42 @@ th {
 }
 
 @media print {
-  body { background: white; }
-  .toolbar { display: none; }
+  body {
+    background: white;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .toolbar {
+    display: none !important;
+  }
+
   .page {
     margin: 0;
+    box-shadow: none;
     width: 210mm;
     min-height: 297mm;
     height: 297mm;
-    box-shadow: none;
     page-break-after: always;
     break-after: page;
-  }
-  .page:last-child {
-    page-break-after: auto;
-    break-after: auto;
-  }
-  * {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
   }
 }
 
 @media screen and (max-width: 800px) {
   .page {
     width: 100%;
-    min-height: 0;
+    min-height: auto;
     margin: 10px auto;
-    padding: 25px;
+    padding: 28px 22px;
   }
-  .footer { position: static; margin-top: 30px; }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .cover {
+    min-height: 700px;
+  }
 }
 </style>
 </head>
@@ -282,318 +382,332 @@ th {
 <body>
 
 <div class="toolbar">
-  <button onclick="window.print()">چاپ / ذخیره به صورت PDF</button>
+  <button class="print-btn" onclick="window.print()">
+    چاپ و ذخیره PDF
+  </button>
 </div>
 
-<!-- صفحه اول -->
-<section class="page">
+<!-- صفحه اول: جلد -->
+<section class="page cover">
+  <div class="brand">پیشنهاد سرمایه‌گذاری و مدیریت پروژه</div>
 
-<div class="eyebrow">PROPOSAL / PROPERTY VALUE ENHANCEMENT</div>
+  <div class="cover-main">
+    <div class="gold-line"></div>
+    <h1>فرصتی برای<br>خلق ارزش افزوده</h1>
+    <h2>بررسی امکان احداث و تکمیل فضای تجاری</h2>
+    <p>
+      پیشنهادی برای مالکین املاک دارای ظرفیت احداث فضای تجاری
+      در مناطق ۲۱ و ۲۲ تهران، به‌ویژه محدوده چیتگر
+    </p>
+  </div>
 
-<div class="hero">
-  <div class="eyebrow">پیشنهاد کارشناسی و اجرایی</div>
-  <h1>بررسی ظرفیت ارزش‌افزایی ملک<br>از طریق احداث فضای تجاری</h1>
-  <div class="rule"></div>
-  <p>منطقه ۲۱ و ۲۲ تهران | محدوده چیتگر</p>
-</div>
-
-<h2>مقدمه و طرح موضوع</h2>
-
-<p>
-پیرو صحبت‌ها و درخواست شما بزرگواران در خصوص بررسی وضعیت ملک و امکان فروش آن، با توجه به شرایط فعلی بازار خرید و فروش املاک مسکونی که دارای ظرفیت احداث فضای تجاری هستند، پیشنهادی در زمینه ارزش‌افزایی ملک و بررسی امکان ساخت فضای تجاری ارائه می‌کنم.
-</p>
-
-<p>
-با توجه به شرایط بازار ملک در مناطق ۲۱ و ۲۲ تهران، به‌خصوص محدوده چیتگر، به نظرم قبل از تصمیم‌گیری نهایی برای فروش ملک، بهتر است ظرفیت‌های موجود آن نیز بررسی شود.
-</p>
-
-<p>
-برای مثال، اگر ملکی امکان احداث حدود ۱۵۰ مترمربع فضای تجاری را داشته باشد، ساخت و تکمیل این بخش می‌تواند در مقایسه با فروش ملک در وضعیت فعلی، فرصت اقتصادی مناسب‌تری ایجاد کند؛ چراکه فضای تجاری ساخته‌شده و قابل بهره‌برداری، معمولاً از جذابیت بیشتری برای خریداران و سرمایه‌گذاران برخوردار است.
-</p>
-
-<p>
-البته میزان این ارزش افزوده به عواملی مانند موقعیت ملک، نوع کاربری، دسترسی، هزینه‌های ساخت و شرایط روز بازار بستگی دارد و طبیعتاً بهتر است پیش از هر اقدامی، از نظر اقتصادی و اجرایی بررسی شود.
-</p>
-
-<div class="note">
-<p><b>هدف اصلی:</b> بررسی این موضوع که آیا احداث فضای تجاری پیش از فروش ملک، از نظر اقتصادی و اجرایی تصمیم مناسب‌تری نسبت به فروش در شرایط فعلی خواهد بود یا خیر.</p>
-</div>
-
-<img class="cover-image"
-src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85"
-alt="نمونه فضای معماری مدرن">
-
-<div class="footer">
-<span>پیشنهاد بررسی و ارزش‌افزایی ملک</span>
-<span>صفحه ۱</span>
-</div>
+  <div class="cover-bottom">
+    <div>امکان‌سنجی | برآورد هزینه | طراحی | اجرا | مدیریت پروژه</div>
+    <div>تهیه و تنظیم: شایان ناصح زاده</div>
+  </div>
 </section>
 
-
-<!-- صفحه دوم -->
+<!-- صفحه دوم: معرفی پیشنهاد -->
 <section class="page">
+  <h2 class="section-title">مقدمه و معرفی فرصت سرمایه‌گذاری</h2>
 
-<div class="eyebrow">FEASIBILITY & INVESTMENT</div>
-<h2>بررسی اقتصادی و ظرفیت سرمایه‌گذاری</h2>
-<div class="rule"></div>
+  <p class="lead">
+    مالک محترم؛
+  </p>
 
-<p>
-از طرفی، اگر تأمین کل سرمایه ساخت در حال حاضر مقدور نباشد، می‌توان روش‌های مختلف تأمین مالی، از جمله تسهیلات بانکی یا همکاری با برخی شرکت‌های تأمین سرمایه و واسطه‌های مالی را نیز بررسی کرد. این روش‌ها شرایط و محدودیت‌های خاص خودشان را دارند، اما در بعضی پروژه‌ها می‌توانند برای شروع یا تکمیل فرآیند ساخت کمک‌کننده باشند.
-</p>
+  <p>
+    پیرو گفت‌وگوها و درخواست شما برای بررسی وضعیت ملک و امکان
+    فروش آن، پیشنهاد می‌کنیم پیش از تصمیم‌گیری نهایی، ظرفیت
+    احداث فضای تجاری موجود در ملک نیز به‌صورت تخصصی بررسی شود.
+  </p>
 
-<p>
-با توجه به شرایط فعلی ساخت‌وساز، هزینه‌های اجرایی و تجربه تیم ما در این زمینه، معتقدم ارزش‌افزایی برخی از املاک را می‌توان با اجرای یک پروژه نسبتاً محدود و هدفمند نیز محقق کرد که احداث فضای تجاری یکی از ظرفیت‌های قابل بررسی در این زمینه است.
-</p>
+  <p>
+    در برخی املاک مسکونی که بر اساس ضوابط و مدارک مربوطه،
+    امکان احداث فضای تجاری در حدود ۱۵۰ مترمربع برای آن‌ها
+    پیش‌بینی شده است، تکمیل این ظرفیت می‌تواند ارزش اقتصادی
+    ملک را افزایش دهد و آن را برای گروه بیشتری از خریداران
+    و سرمایه‌گذاران جذاب کند.
+  </p>
 
-<p>
-با یک برنامه‌ریزی دقیق و مدیریت صحیح پروژه، می‌توان در بازه زمانی منطقی و با انتخاب مصالح مناسب و اقتصادی، فضای تجاری موردنظر را احداث و آماده بهره‌برداری کرد. اقتصادی ساختن یک پروژه الزاماً به معنای کاهش کیفیت یا حذف استانداردهای اجرایی نیست؛ بلکه با طراحی اصولی، انتخاب درست مصالح، مدیریت خرید و کنترل هزینه‌های اجرا می‌توان از هزینه‌های غیرضروری جلوگیری کرد و در عین حال کیفیت قابل قبول و ماندگاری پروژه را حفظ نمود.
-</p>
-
-<h2>ساخت اقتصادی در برابر ساخت غیراصولی</h2>
-
-<p>
-گاهی تصور می‌شود که سازندگان یا به‌اصطلاح بسازوبفروش‌ها به دلیل ارتباطات و امکانات اجرایی خود، همیشه با هزینه کمتری ساخت‌وساز می‌کنند؛ در صورتی که بخش مهمی از صرفه اقتصادی آن‌ها به مدیریت خرید، شناخت بازار مصالح، استفاده از اکیپ‌های اجرایی ثابت و برنامه‌ریزی صحیح برمی‌گردد.
-</p>
-
-<p>
-همین روش‌ها در اجرای مستقیم پروژه نیز قابل استفاده است و حتی با شفافیت بیشتر در انتخاب مصالح، کنترل هزینه‌ها و نظارت بر کیفیت، می‌توان نتیجه مطلوب‌تری به دست آورد.
-</p>
-
-<div class="grid">
-  <div class="card">
-    <h3>کنترل هزینه‌ها</h3>
-    <p>خرید هدفمند مصالح، مدیریت پرت و جلوگیری از دوباره‌کاری.</p>
+  <div class="highlight">
+    <h3>پیشنهاد اصلی ما</h3>
+    <p>
+      پیش از فروش ملک در وضعیت فعلی، امکان ساخت، تکمیل و بهره‌برداری
+      از فضای تجاری بررسی شود تا مالک بتواند با مقایسه هزینه،
+      زمان و ارزش نهایی، آگاهانه‌ترین تصمیم اقتصادی را اتخاذ کند.
+    </p>
   </div>
-  <div class="card">
-    <h3>کیفیت قابل کنترل</h3>
-    <p>نظارت بر اجرا و تطبیق کار با مشخصات فنی توافق‌شده.</p>
-  </div>
-  <div class="card">
-    <h3>شفافیت مالی</h3>
-    <p>ارائه برآورد، ریزمقادیر و گزارش هزینه‌های اجرایی.</p>
-  </div>
-  <div class="card">
-    <h3>تعهد اجرایی</h3>
-    <p>تحویل طبق قرارداد و ضمانت‌های مکتوب و مشخص.</p>
-  </div>
-</div>
 
-<img class="cover-image"
-src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=85"
-alt="نمونه طراحی داخلی">
+  <h3>چرا بررسی ساخت تجاری اهمیت دارد؟</h3>
+  <ul>
+    <li>استفاده بهتر از ظرفیت قانونی و ساختمانی ملک، در صورت تأیید مدارک</li>
+    <li>ایجاد یک فضای قابل بهره‌برداری یا عرضه به سرمایه‌گذاران</li>
+    <li>افزایش جذابیت ملک نسبت به وضعیت نیمه‌تمام یا فاقد فضای تجاری تکمیل‌شده</li>
+    <li>امکان بررسی درآمد اجاره یا فروش فضای تجاری</li>
+    <li>ایجاد فرصت برای مدیریت و کنترل هزینه ساخت پیش از سرمایه‌گذاری</li>
+  </ul>
 
-<div class="footer">
-<span>پیشنهاد بررسی و ارزش‌افزایی ملک</span>
-<span>صفحه ۲</span>
-</div>
+  <p class="note">
+    میزان ارزش‌افزایی به موقعیت دقیق ملک، دسترسی، بر و دید تجاری،
+    کاربری مصوب، ضوابط شهرداری، هزینه ساخت و شرایط روز بازار بستگی دارد.
+    افزایش ارزش یا سود قطعی از پیش قابل تضمین نیست.
+  </p>
 </section>
 
-
-<!-- صفحه سوم -->
+<!-- صفحه سوم: برآورد مالی -->
 <section class="page">
+  <h2 class="section-title">برآورد اولیه هزینه اجرای پروژه</h2>
 
-<div class="eyebrow">COST ESTIMATION</div>
-<h2>برآورد اولیه هزینه ساخت</h2>
-<div class="rule"></div>
+  <p>
+    برای تصمیم‌گیری بهتر، سه سطح متفاوت از کیفیت و هزینه اجرا
+    در نظر گرفته شده است. ارقام زیر صرفاً مبنای اولیه برنامه‌ریزی
+    هستند و پس از بررسی ملک و استعلام قیمت روز به‌روزرسانی می‌شوند.
+  </p>
 
-<p>
-برای ایجاد دید اولیه نسبت به سرمایه موردنیاز، برآورد مقدماتی اجرای یک فضای تجاری با سطح کیفی اقتصادی به شرح زیر در نظر گرفته می‌شود. این ارقام صرفاً مبنای اولیه بررسی هستند و پس از بازدید، بررسی نقشه‌ها و مشخص شدن جزئیات اجرایی قابل اصلاح خواهند بود.
-</p>
+  <div class="cards">
+    <div class="card">
+      <h3>اجرای اقتصادی</h3>
+      <div class="price">۴۵ تا ۵۰ میلیون</div>
+      <p>برای هر مترمربع؛ با انتخاب مصالح اقتصادی و حذف هزینه‌های غیرضروری</p>
+    </div>
 
-<div class="price">
-  <div>برآورد تقریبی هزینه ساخت هر مترمربع</div>
-  <div class="big">۴۵ تا ۶۰ میلیون تومان</div>
-  <p>سطح کیفی اقتصادی | برآورد اولیه سال ۱۴۰۵</p>
-</div>
+    <div class="card standard">
+      <h3>اجرای استاندارد</h3>
+      <div class="price">۵۵ تا ۶۵ میلیون</div>
+      <p>برای هر مترمربع؛ مبنای پیشنهادی اولیه برای برنامه‌ریزی پروژه</p>
+    </div>
 
-<div class="price">
-  <div>مثال برای فضای تجاری ۱۵۰ مترمربعی</div>
-  <div class="big">۶٫۷۵ تا ۹ میلیارد تومان</div>
-  <p>محاسبه بر اساس بازه فوق و پیش از برآورد تفصیلی پروژه</p>
-</div>
+    <div class="card">
+      <h3>اجرای باکیفیت‌تر</h3>
+      <div class="price">۶۵ تا ۷۵ میلیون</div>
+      <p>برای هر مترمربع؛ با انتخاب متریال و جزئیات اجرایی سطح بالاتر</p>
+    </div>
+  </div>
 
-<div class="note">
-<p>
-این ارقام قیمت قطعی یا پیشنهاد قرارداد نیستند. وضعیت سازه، فونداسیون، نوع سقف، تأسیسات، تجهیزات ایمنی، نما، ویترین و شرایط کارگاه می‌توانند هزینه را تغییر دهند. هزینه‌های مجوز، عوارض، انشعابات، تجهیزات تخصصی و سایر موارد باید جداگانه بررسی شوند.
-</p>
-</div>
+  <div class="total-box">
+    <h3>مبنای محاسبه برای ۱۵۰ مترمربع</h3>
+    <strong>۹ میلیارد تومان</strong>
+    <p>۱۵۰ مترمربع × ۶۰ میلیون تومان به ازای هر مترمربع</p>
+  </div>
 
-<h2>متریال پیشنهادی با رویکرد اقتصادی</h2>
+  <h3>هدف مدیریت هزینه</h3>
+  <p>
+    مبنای پیشنهاد، اجرای استاندارد است؛ اما با طراحی اصولی،
+    انتخاب هوشمندانه مصالح، خرید برنامه‌ریزی‌شده و کنترل
+    عملیات اجرایی، می‌توان هزینه نهایی را متناسب با بودجه
+    مالک کاهش داد.
+  </p>
 
-<div class="material">
-<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=400&q=75" alt="دیوار و فضای داخلی">
-<div>
-<h3>۱. دیوارچینی و جداکننده‌ها</h3>
-<p>بلوک سیمانی یا سفالی متناسب با مشخصات فنی؛ استفاده از پانل گچی یا کناف در فضاهای داخلی مناسب.</p>
-</div>
-</div>
-
-<div class="material">
-<img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=400&q=75" alt="کف داخلی">
-<div>
-<h3>۲. کف‌سازی</h3>
-<p>سرامیک‌های اقتصادی ایرانی با ابعاد متعارف و کیفیت مناسب، متناسب با میزان تردد فضای تجاری.</p>
-</div>
-</div>
-
-<div class="material">
-<img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=400&q=75" alt="نمای ساختمان">
-<div>
-<h3>۳. نمای بیرونی</h3>
-<p>سیمان سفید، سیمان شسته یا ترکیب سیمان و رنگ نما با طراحی ساده و جزئیات اجرایی کم‌هزینه.</p>
-</div>
-</div>
-
-<div class="material">
-<img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=400&q=75" alt="نورپردازی داخلی">
-<div>
-<h3>۴. سقف و نورپردازی</h3>
-<p>اجرای ساده سقف، رنگ‌آمیزی مناسب و نورپردازی LED به جای سقف‌های دکوراتیو پرهزینه.</p>
-</div>
-</div>
-
-<div class="material">
-<img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=400&q=75" alt="نمای شیشه ای">
-<div>
-<h3>۵. درب و ویترین تجاری</h3>
-<p>پروفیل آلومینیومی اقتصادی و شیشه متناسب با ضوابط ایمنی و ابعاد دهانه.</p>
-</div>
-</div>
-
-<p class="small muted">
-نوع مصالح باید با نقشه‌های مصوب، ضوابط ایمنی و کاربری تجاری هماهنگ باشد. تأسیسات برق، مکانیک، تهویه و سیستم‌های ایمنی نیز باید در برآورد تفصیلی لحاظ شوند.
-</p>
-
-<div class="footer">
-<span>پیشنهاد بررسی و ارزش‌افزایی ملک</span>
-<span>صفحه ۳</span>
-</div>
+  <p class="note">
+    توجه: ارقام فوق برآورد فرضی اولیه‌اند، نه استعلام قطعی بازار.
+    هزینه‌های طراحی، مجوز، عوارض، انشعابات، تجهیزات تخصصی،
+    شرایط سازه موجود و موارد پیش‌بینی‌نشده باید پس از بررسی
+    جداگانه محاسبه شوند. قیمت نهایی تنها با تهیه شرح خدمات
+    و برآورد تفصیلی قابل ارائه است.
+  </p>
 </section>
 
-
-<!-- صفحه چهارم -->
+<!-- صفحه چهارم: مدیریت هزینه -->
 <section class="page">
+  <h2 class="section-title">راهکارهای کاهش هزینه بدون افت کیفیت</h2>
 
-<div class="eyebrow">EXECUTION PLAN</div>
-<h2>زمان‌بندی تقریبی اجرای پروژه</h2>
-<div class="rule"></div>
+  <p>
+    هدف، صرفاً پایین آوردن عدد اولیه ساخت نیست؛ بلکه مدیریت
+    هوشمندانه سرمایه و دستیابی به کیفیت مناسب در برابر هزینه
+    پرداختی است.
+  </p>
 
-<div class="price">
-<div>مدت زمان تقریبی اجرا</div>
-<div class="big">۳ تا ۵ ماه</div>
-<p>برای پروژه حدود ۱۵۰ مترمربع با شرایط اجرایی ساده، پس از آماده بودن مجوزها و شرایط شروع کار.</p>
-</div>
+  <h3>راهکارهای پیشنهادی</h3>
+  <ul>
+    <li>انتخاب مصالح اقتصادی، بادوام و متناسب با نوع کاربری تجاری</li>
+    <li>خرید مستقیم و برنامه‌ریزی‌شده مصالح برای کاهش هزینه واسطه‌گری</li>
+    <li>استفاده از اکیپ‌های اجرایی تخصصی و هماهنگ</li>
+    <li>جلوگیری از پرت مصالح، دوباره‌کاری و توقف‌های غیرضروری</li>
+    <li>طراحی ساده و کاربردی به‌جای هزینه‌های دکوراتیو غیرضروری</li>
+    <li>برنامه‌ریزی دقیق خرید و اجرای مراحل مختلف پروژه</li>
+    <li>مقایسه چند تأمین‌کننده پیش از خرید اقلام اصلی</li>
+  </ul>
 
-<table>
-<thead>
-<tr>
-<th>مرحله</th>
-<th>زمان تقریبی</th>
-</tr>
-</thead>
-<tbody>
-<tr><td>بررسی و طراحی اولیه</td><td>۱ تا ۲ هفته</td></tr>
-<tr><td>برآورد و برنامه‌ریزی اجرایی</td><td>۱ هفته</td></tr>
-<tr><td>تجهیز کارگاه و آماده‌سازی</td><td>۱ هفته</td></tr>
-<tr><td>عملیات سازه و سفت‌کاری</td><td>۴ تا ۶ هفته</td></tr>
-<tr><td>تأسیسات و نازک‌کاری</td><td>۴ تا ۶ هفته</td></tr>
-<tr><td>نما، تکمیل و تحویل</td><td>۲ تا ۳ هفته</td></tr>
-</tbody>
-</table>
+  <h3>پیشنهاد متریال اقتصادی و استاندارد</h3>
+  <table>
+    <tr>
+      <th>بخش پروژه</th>
+      <th>پیشنهاد اولیه</th>
+    </tr>
+    <tr>
+      <td>دیوارچینی</td>
+      <td>بلوک سیمانی یا سفالی مطابق نقشه و ضوابط</td>
+    </tr>
+    <tr>
+      <td>جداکننده داخلی</td>
+      <td>سیستم گچی یا کناف در محل‌های مناسب</td>
+    </tr>
+    <tr>
+      <td>کف‌سازی</td>
+      <td>سرامیک ایرانی با دوام متناسب با میزان تردد</td>
+    </tr>
+    <tr>
+      <td>نما</td>
+      <td>سیمان شسته، رنگ نما یا طرح ساده و اقتصادی</td>
+    </tr>
+    <tr>
+      <td>سقف</td>
+      <td>اجرای ساده همراه با نورپردازی LED</td>
+    </tr>
+    <tr>
+      <td>ویترین</td>
+      <td>پروفیل مناسب و شیشه ایمن مطابق ضوابط</td>
+    </tr>
+  </table>
 
-<p class="small muted">
-برخی مراحل به‌صورت موازی انجام می‌شوند. زمان اخذ مجوزهای تکمیلی، تغییرات احتمالی و تأخیر در تأمین مصالح در این برآورد لحاظ نشده است.
-</p>
-
-<h2>مراحل صفر تا صد اجرای پروژه</h2>
-
-<div class="steps">
-
-<div class="step">
-<h3>۱. بازدید و بررسی ملک</h3>
-<p>بررسی موقعیت، شرایط موجود، دستور نقشه، مجوزها و ظرفیت اجرایی.</p>
-</div>
-
-<div class="step">
-<h3>۲. امکان‌سنجی و طراحی معماری</h3>
-<p>تهیه طرح اولیه، بررسی ابعاد، جانمایی و استفاده بهینه از فضای تجاری.</p>
-</div>
-
-<div class="step">
-<h3>۳. برآورد مالی و زمان‌بندی</h3>
-<p>تهیه لیست مصالح، دستمزدها، هزینه‌های اجرایی و تعیین بودجه موردنیاز.</p>
-</div>
-
-<div class="step">
-<h3>۴. برنامه‌ریزی تأمین مالی و خرید</h3>
-<p>تعیین نحوه تأمین سرمایه، خرید مصالح و انتخاب اکیپ‌های اجرایی.</p>
-</div>
-
-<div class="step">
-<h3>۵. اجرای عملیات ساختمانی</h3>
-<p>اجرای سازه، دیوارچینی، تأسیسات، کف‌سازی و نازک‌کاری.</p>
-</div>
-
-<div class="step">
-<h3>۶. نما و تکمیل فضای تجاری</h3>
-<p>اجرای نما، ویترین، نورپردازی و جزئیات نهایی.</p>
-</div>
-
-<div class="step">
-<h3>۷. کنترل کیفیت و تحویل</h3>
-<p>بررسی فنی، رفع نواقص، تحویل پروژه و ارائه تعهدات و ضمانت‌های قراردادی.</p>
-</div>
-
-</div>
-
-<div class="footer">
-<span>پیشنهاد بررسی و ارزش‌افزایی ملک</span>
-<span>صفحه ۴</span>
-</div>
+  <p class="note">
+    انتخاب نهایی تمام مصالح و تجهیزات باید با نقشه‌های مصوب،
+    مقررات ملی ساختمان، ضوابط ایمنی، آتش‌نشانی و الزامات
+    کاربری تجاری مطابقت داشته باشد. تجهیزات برق، مکانیک،
+    تهویه و ایمنی نیز باید در برآورد لحاظ شوند.
+  </p>
 </section>
 
-
-<!-- صفحه پنجم -->
+<!-- صفحه پنجم: مراحل اجرا -->
 <section class="page">
+  <h2 class="section-title">مراحل همکاری و اجرای پروژه</h2>
 
-<div class="eyebrow">NEXT STEPS</div>
-<h2>نحوه شروع همکاری</h2>
-<div class="rule"></div>
+  <div class="step">
+    <div class="step-number">۱</div>
+    <div>
+      <h3>بازدید و بررسی اولیه ملک</h3>
+      <p>بررسی موقعیت، شرایط موجود، مدارک مالکیت و ظرفیت اجرایی ملک.</p>
+    </div>
+  </div>
 
-<p>
-برای شروع، ابتدا امکان‌سنجی ملک، بررسی دستور نقشه و مجوزهای موجود و تهیه طرح اولیه انجام می‌شود. پس از آن، برآورد ریز هزینه‌ها، انتخاب متریال، تعیین بودجه و زمان‌بندی اجرا مشخص خواهد شد تا پیش از شروع عملیات، تصویر روشنی از کل پروژه در اختیار مالک قرار بگیرد.
-</p>
+  <div class="step">
+    <div class="step-number">۲</div>
+    <div>
+      <h3>بررسی مجوزها و ضوابط</h3>
+      <p>بررسی دستور نقشه، کاربری، مجوزهای لازم و محدودیت‌های قانونی.</p>
+    </div>
+  </div>
 
-<p>
-در صورت تأیید و تمایل شما، تیم ما می‌تواند تمامی مراحل طراحی، برنامه‌ریزی، تأمین مصالح، اجرا و مدیریت پروژه را بر اساس بودجه توافق‌شده انجام دهد و در نهایت، پروژه را با مشخصات فنی و کیفیت اجرایی مورد توافق، همراه با تعهدات و ضمانت‌های مشخص در قرارداد، تحویل دهد.
-</p>
+  <div class="step">
+    <div class="step-number">۳</div>
+    <div>
+      <h3>طراحی و امکان‌سنجی</h3>
+      <p>تهیه طرح اولیه، بررسی نیازهای فضا و انتخاب راهکار اجرایی مناسب.</p>
+    </div>
+  </div>
 
-<img class="cover-image"
-src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85"
-alt="نمونه ساختمان و معماری">
+  <div class="step">
+    <div class="step-number">۴</div>
+    <div>
+      <h3>برآورد تفصیلی و بودجه‌بندی</h3>
+      <p>محاسبه ریزهزینه‌ها، انتخاب مصالح و تهیه برنامه زمان‌بندی.</p>
+    </div>
+  </div>
 
-<div class="note" style="margin-top:25px;padding:22px">
-<h2>جمع‌بندی و پیشنهاد نهایی</h2>
-<p>
-پیشنهاد من این است که قبل از فروش ملک، یک‌بار امکان احداث و ارزش افزوده‌ای که از این طریق می‌توان ایجاد کرد را به‌صورت دقیق بررسی کنیم. هدف، انتخاب راهکاری است که با توجه به شرایط ملک، بودجه و وضعیت بازار، از نظر اقتصادی و اجرایی منطقی‌تر باشد.
-</p>
-<p>
-در صورت تمایل، تیم ما آمادگی دارد پیشنهادات مکتوب، برآوردهای تفصیلی و مشاوره‌های شفاهی را با جزئیات بیشتر در اختیار شما قرار دهد تا تصمیم‌گیری با دید بازتر و اطلاعات دقیق‌تری انجام شود.
-</p>
-</div>
+  <div class="step">
+    <div class="step-number">۵</div>
+    <div>
+      <h3>تأمین مصالح و اجرای عملیات</h3>
+      <p>برنامه‌ریزی خرید، هماهنگی نیروهای متخصص و نظارت بر مراحل اجرا.</p>
+    </div>
+  </div>
 
-<div style="margin-top:45px;text-align:center">
-<div class="eyebrow">PROPERTY DESIGN & CONSTRUCTION</div>
-<h2 style="margin-top:10px">بررسی دقیق‌تر، تصمیم مطمئن‌تر</h2>
-<p style="text-align:center;color:#65717c">
-طراحی معماری | مدیریت پروژه | اجرای ساختمان
-</p>
-</div>
+  <div class="step">
+    <div class="step-number">۶</div>
+    <div>
+      <h3>کنترل کیفیت و تحویل</h3>
+      <p>بررسی نهایی، رفع نواقص و تحویل مطابق تعهدات قراردادی.</p>
+    </div>
+  </div>
 
-<div class="footer">
-<span>پیشنهاد بررسی و ارزش‌افزایی ملک</span>
-<span>صفحه ۵</span>
-</div>
+  <h3>زمان‌بندی اولیه</h3>
+  <p>
+    برای یک پروژه حدود ۱۵۰ مترمربعی با شرایط اجرایی ساده،
+    زمان تقریبی اجرای عملیات می‌تواند حدود ۳ تا ۵ ماه باشد.
+    این زمان پس از بررسی وضعیت ملک، آماده بودن مجوزها،
+    نقشه‌ها و شرایط شروع کار تعیین خواهد شد.
+  </p>
+
+  <table>
+    <tr>
+      <th>مرحله</th>
+      <th>زمان تقریبی</th>
+    </tr>
+    <tr>
+      <td>بررسی و برنامه‌ریزی</td>
+      <td>۱ تا ۲ هفته</td>
+    </tr>
+    <tr>
+      <td>تأمین و آماده‌سازی</td>
+      <td>۲ تا ۳ هفته</td>
+    </tr>
+    <tr>
+      <td>عملیات اجرایی</td>
+      <td>۲ تا ۳ ماه</td>
+    </tr>
+    <tr>
+      <td>تکمیل و تحویل</td>
+      <td>۲ تا ۳ هفته</td>
+    </tr>
+  </table>
+
+  <p class="note">
+    زمان صدور مجوزهای احتمالی، تغییرات نقشه، شرایط سازه،
+    تأمین تجهیزات خاص و عوامل خارج از کنترل پروژه می‌توانند
+    بر زمان نهایی اثر بگذارند.
+  </p>
+</section>
+
+<!-- صفحه ششم: تأمین مالی و جمع بندی -->
+<section class="page">
+  <h2 class="section-title">تأمین مالی و جمع‌بندی پیشنهاد</h2>
+
+  <h3>بررسی روش‌های تأمین سرمایه</h3>
+  <p>
+    در صورت نیاز مالک به تأمین بخشی از سرمایه موردنیاز،
+    امکان بررسی روش‌های مختلف تأمین مالی وجود دارد؛ از جمله:
+  </p>
+
+  <ul>
+    <li>بررسی شرایط دریافت تسهیلات بانکی متناسب با وضعیت مالک و ملک</li>
+    <li>بررسی ظرفیت همکاری با شرکت‌های معتبر تأمین سرمایه یا واسطه‌های مالی</li>
+    <li>بررسی مشارکت با سرمایه‌گذار در صورت توجیه اقتصادی و توافق طرفین</li>
+    <li>برنامه‌ریزی مرحله‌ای اجرای پروژه متناسب با منابع مالی در دسترس</li>
+  </ul>
+
+  <p class="note">
+    دریافت تسهیلات یا تأمین سرمایه قطعی نیست و به اعتبارسنجی،
+    وثایق، شرایط حقوقی ملک، ضوابط مؤسسه تأمین‌کننده و قرارداد
+    مستقل بستگی دارد. هیچ نوع تأمین مالی بدون بررسی و توافق
+    رسمی تضمین‌شده تلقی نمی‌شود.
+  </p>
+
+  <div class="highlight">
+    <h3>جمع‌بندی</h3>
+    <p>
+      پیشنهاد ما این است که پیش از تصمیم به فروش ملک،
+      ظرفیت احداث فضای تجاری و هزینه تکمیل آن به‌صورت دقیق
+      بررسی شود. با یک برنامه اجرایی شفاف، بودجه‌بندی مناسب
+      و مدیریت صحیح خرید و اجرا، می‌توان از ظرفیت موجود ملک
+      استفاده مؤثرتری کرد.
+    </p>
+  </div>
+
+  <p>
+    تیم اجرایی و مشاوره‌ای آماده است پس از بازدید و بررسی
+    مدارک ملک، پیشنهاد مکتوب، برآورد تفصیلی هزینه‌ها و
+    برنامه اجرایی متناسب با شرایط مالک را ارائه کند.
+  </p>
+
+  <div class="signature">
+    <p>با احترام</p>
+    <h2>شایان ناصح زاده</h2>
+    <h3>مشاور و کارشناس خدمات طرح</h3>
+    <p>
+      آماده ارائه مشاوره، بررسی شرایط ملک و تهیه پیشنهاد
+      اجرایی و مالی متناسب با نیاز مالکین
+    </p>
+  </div>
 </section>
 
 </body>
